@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/pinyon-script";
+
+/* ==========================================================================
+   Crème & Crumb — design tokens ("Strawberry Cream")
+   Change brand colours/fonts HERE only. Components use the semantic names
+   (bg-background, text-primary, font-display…), never raw hex values.
+   ========================================================================== */
+
+:root {
+  /* Brand palette (raw) */
+  --cream: #fbf6f0;
+  --cream-deep: #f4ebe0;
+  --cocoa: #3b2a24;
+  --cocoa-soft: #7a6259;
+  --raspberry: #b8475a;
+  --raspberry-deep: #9a3447;
+  --rose: #e8c4be;
+  --rose-soft: #f5e1dd;
+  --pistachio: #b7c9a0;
+  --pistachio-deep: #6f8458;
+  --gold: #c9a26b;
+
+  /* Semantic tokens (used by shadcn + our components) */
+  --background: var(--cream);
+  --foreground: var(--cocoa);
+  --card: #fffdfa;
+  --card-foreground: var(--cocoa);
+  --popover: #fffdfa;
+  --popover-foreground: var(--cocoa);
+  --primary: var(--raspberry);
+  --primary-foreground: #fffaf6;
+  --secondary: var(--rose-soft);
+  --secondary-foreground: var(--cocoa);
+  --muted: var(--cream-deep);
+  --muted-foreground: var(--cocoa-soft);
+  --accent: var(--pistachio);
+  --accent-foreground: var(--cocoa);
+  --destructive: #c2410c;
+  --success: var(--pistachio-deep);
+  --highlight: var(--gold);
+  --border: #eadfd3;
+  --input: #e3d6c8;
+  --ring: var(--raspberry);
+
+  /* Admin charts */
+  --chart-1: var(--raspberry);
+  --chart-2: var(--gold);
+  --chart-3: var(--pistachio-deep);
+  --chart-4: var(--rose);
+  --chart-5: var(--cocoa-soft);
+
+  --radius: 1rem;
+
+  /* Admin sidebar */
+  --sidebar: #fffdfa;
+  --sidebar-foreground: var(--cocoa);
+  --sidebar-primary: var(--raspberry);
+  --sidebar-primary-foreground: #fffaf6;
+  --sidebar-accent: var(--rose-soft);
+  --sidebar-accent-foreground: var(--cocoa);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--raspberry);
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Typography: display = headings, script = small accents only, sans = body/UI */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-heading: var(--font-display);
+  --font-script: "Pinyon Script", cursive;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+
+  /* Raw brand colours, available as utilities: bg-cream, text-cocoa, … */
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-cocoa: var(--cocoa);
+  --color-cocoa-soft: var(--cocoa-soft);
+  --color-raspberry: var(--raspberry);
+  --color-raspberry-deep: var(--raspberry-deep);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-pistachio: var(--pistachio);
+  --color-pistachio-deep: var(--pistachio-deep);
+  --color-gold: var(--gold);
+
+  --color-success: var(--success);
+  --color-highlight: var(--highlight);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-soft: var(--ease-soft);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01";
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-balance;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+  }
+  ::selection {
+    @apply bg-rose text-cocoa;
+  }
+}
+
+@layer utilities {
+  /* Prices, stock counts, admin tables: aligned digits */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
