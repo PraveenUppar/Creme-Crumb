@@ -13,4 +13,5 @@ Free tools only, no subscriptions.
 - Routes: `/` storefront (one scrolling page; cart and checkout open as sheets), `/admin` owner dashboard.
 - Checkout is **fake** (UPI / card / wallet UI, no real payment). Data is mocked and kept in browser storage.
 - Animations: at most one WebGL background per screen, pause it off-screen, respect `prefers-reduced-motion`.
+- React Bits components live in `src/components/reactbits/` (move them there after `npx shadcn add @react-bits/<Name>-TS-TW`).
 - Images go in `public/images/...` using the filenames in `docs/image-prompts.md`.

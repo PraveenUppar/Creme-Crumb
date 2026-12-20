@@ -145,10 +145,12 @@
   html {
     @apply font-sans antialiased;
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "ss01";
+    overflow-x: clip;
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-tight text-balance;
