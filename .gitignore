@@ -25,3 +25,6 @@ dist-ssr
 
 # Full-size source photos (large). Web versions are committed in public/images
 assets-original
+
+# Cloudflare local files
+.wrangler

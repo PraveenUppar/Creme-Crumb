@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Lets links like /admin/orders open directly: the app handles the route.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

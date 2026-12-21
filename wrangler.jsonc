@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "creme-crumb",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    // Lets links like /admin/orders open directly: the app handles the route.
+    "not_found_handling": "single-page-application"
+  }
+}
