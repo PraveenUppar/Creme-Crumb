@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Full-size source photos (large). Web versions are committed in public/images
+assets-original

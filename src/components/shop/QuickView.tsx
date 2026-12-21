@@ -65,7 +65,7 @@ export default function QuickView() {
             <div data-lenis-prevent className="flex-1 overflow-y-auto">
               {!isDesktop && <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-cocoa/15" />}
               <div className="p-4 pb-0">
-                <BakeImage src={product.image} alt={product.name} tint={product.tint} className="aspect-[4/3] rounded-[1.5rem] md:aspect-[4/5]" />
+                <BakeImage src={product.image} alt={product.name} sizes="(min-width: 768px) 448px, 100vw" tint={product.tint} className="aspect-[4/3] rounded-[1.5rem] md:aspect-[4/5]" />
               </div>
               <div className="space-y-5 p-6">
                 <div>

@@ -14,10 +14,11 @@ export default function Story() {
     <section id="story" className="mx-auto max-w-6xl px-5 py-20 md:py-28">
       <div className="grid items-center gap-12 md:grid-cols-2 md:gap-16">
         <AnimatedContent distance={50} className="relative">
-          <BakeImage src="/images/about/baker-hands.jpg" alt="Baker piping rose buttercream" tint="from-rose to-gold/40" className="aspect-[4/5] rounded-[2.5rem]" />
+          <BakeImage src="/images/about/baker-hands.webp" alt="Baker piping rose buttercream" sizes="(min-width: 768px) 512px, 100vw" tint="from-rose to-gold/40" className="aspect-[4/5] rounded-[2.5rem]" />
           <BakeImage
-            src="/images/about/ingredients.jpg"
+            src="/images/about/ingredients.webp"
             alt="Butter, vanilla, berries and pistachios"
+            sizes="(min-width: 768px) 240px, 45vw"
             tint="from-pistachio to-cream-deep"
             className="absolute -right-2 -bottom-8 aspect-square w-[45%] rounded-[1.75rem] ring-8 ring-cream sm:-right-6"
           />

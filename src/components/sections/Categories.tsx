@@ -32,6 +32,7 @@ export default function Categories() {
               <BakeImage
                 src={c.image}
                 alt={c.name}
+                sizes="(min-width: 768px) 270px, 72vw"
                 tint={c.tint}
                 className="aspect-[4/5] rounded-[2rem]"
                 imgClassName="group-hover:scale-105"

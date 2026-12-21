@@ -112,10 +112,11 @@ export default function Hero() {
           className="relative mx-auto w-full max-w-sm md:max-w-md"
         >
           <BakeImage
-            src="/images/hero/hero-mobile.jpg"
+            src="/images/hero/hero-mobile.webp"
             alt="Two-tier rose buttercream cake with fresh raspberries and gold leaf"
             tint="from-rose to-rose-soft"
             priority
+            sizes="(min-width: 768px) 448px, 384px"
             className="aspect-[4/5] rounded-[2.5rem] shadow-[0_40px_80px_-40px_rgba(59,42,36,0.45)] ring-1 ring-white/60"
           />
           <div className="absolute -bottom-8 -left-4 rounded-full bg-cream p-1.5 shadow-lg sm:-left-8">

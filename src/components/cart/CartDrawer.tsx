@@ -80,7 +80,7 @@ export default function CartDrawer() {
                     className="overflow-hidden"
                   >
                     <div className="flex gap-4 border-b border-border py-4">
-                      <BakeImage src={l.product.image} alt={l.product.name} tint={l.product.tint} className="size-20 shrink-0 rounded-2xl" />
+                      <BakeImage src={l.product.image} alt={l.product.name} sizes="80px" tint={l.product.tint} className="size-20 shrink-0 rounded-2xl" />
                       <div className="flex min-w-0 flex-1 flex-col">
                         <div className="flex items-start justify-between gap-2">
                           <p className="truncate font-display text-base font-medium">{l.product.name}</p>

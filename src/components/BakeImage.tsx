@@ -8,6 +8,8 @@ type Props = {
   className?: string
   imgClassName?: string
   priority?: boolean
+  /** Displayed width, so phones download the small version. */
+  sizes?: string
 }
 
 /**
@@ -15,7 +17,7 @@ type Props = {
  * (or still loading) it shows a palette gradient with a monogram, so the
  * layout always looks finished.
  */
-export default function BakeImage({ src, alt, tint = 'from-rose-soft to-cream-deep', className, imgClassName, priority }: Props) {
+export default function BakeImage({ src, alt, tint = 'from-rose-soft to-cream-deep', className, imgClassName, priority, sizes = '100vw' }: Props) {
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading')
 
   return (
@@ -28,6 +30,8 @@ export default function BakeImage({ src, alt, tint = 'from-rose-soft to-cream-de
       )}
       {status !== 'error' && (
         <img
+          sizes={sizes}
+          srcSet={`${src.replace(/\.webp$/, '-640.webp')} 640w, ${src} 1280w`}
           src={src}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}

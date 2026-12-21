@@ -1,7 +1,7 @@
 # Crème & Crumb: Image & Video Prompt Pack
 
 For Gemini **Nano Banana** (images) and **Veo** (videos, if your quota allows).
-Save each result with the **exact filename** given, in the folder given, so it drops into the site without code changes.
+Save each result with the **exact filename** given, in the matching folder inside `assets-original/images/` (wherever this guide says `public/images/`), then run `npm run images`. That makes the small web versions the site uses.
 
 ---
 

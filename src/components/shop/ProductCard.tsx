@@ -27,6 +27,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <BakeImage
           src={product.image}
           alt={product.name}
+          sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw"
           tint={product.tint}
           className="aspect-[4/5] rounded-[1.75rem]"
           imgClassName="group-hover:scale-105"

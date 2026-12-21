@@ -46,7 +46,7 @@ export default function OrderSuccess({ order, onDone }: { order: Order; onDone: 
       {!reduceMotion && <Petals />}
       <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 pt-10 pb-6">
         <motion.div initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 16 }}>
-          <BakeImage src="/images/order-success.png" alt="Cake box tied with a raspberry ribbon" className="mx-auto aspect-square w-52 rounded-[2.5rem]" priority />
+          <BakeImage src="/images/order-success.webp" alt="Cake box tied with a raspberry ribbon" sizes="208px" className="mx-auto aspect-square w-52 rounded-[2.5rem]" priority />
         </motion.div>
         <div className="mt-6 text-center">
           <SheetTitle className="sr-only">Order confirmed</SheetTitle>
