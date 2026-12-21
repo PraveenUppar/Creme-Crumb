@@ -1,4 +1,5 @@
 import CartDrawer from '@/components/cart/CartDrawer'
+import CheckoutSheet from '@/components/checkout/CheckoutSheet'
 import Footer from '@/components/layout/Footer'
 import Navbar from '@/components/layout/Navbar'
 import Categories from '@/components/sections/Categories'
@@ -28,6 +29,7 @@ export default function StorePage() {
       <Footer />
       <QuickView />
       <CartDrawer />
+      <CheckoutSheet />
       <Toaster position="bottom-center" offset={20} mobileOffset={16} />
     </>
   )

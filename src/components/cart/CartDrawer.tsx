@@ -7,9 +7,11 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/
 import { scrollToId } from '@/hooks/useLenis'
 import { formatPrice } from '@/lib/format'
 import { FREE_DELIVERY_FROM, useCart, useCartSummary } from '@/store/cart'
+import { useCheckout } from '@/store/checkout'
 
 export default function CartDrawer() {
   const { isOpen, setOpen, close, setQty, remove } = useCart()
+  const openCheckout = useCheckout((s) => s.open)
   const { lines, subtotal, delivery, total, count } = useCartSummary()
   const toFree = Math.max(0, FREE_DELIVERY_FROM - subtotal)
   const progress = Math.min(1, subtotal / FREE_DELIVERY_FROM)
@@ -17,6 +19,11 @@ export default function CartDrawer() {
   const browse = () => {
     close()
     setTimeout(() => scrollToId('shop'), 220)
+  }
+
+  const checkout = () => {
+    close()
+    openCheckout()
   }
 
   return (
@@ -120,12 +127,12 @@ export default function CartDrawer() {
                 <span className="tabular font-display text-2xl font-medium">{formatPrice(total)}</span>
               </div>
               <Button
-                onClick={() => toast('Checkout is coming next ✦', { description: 'UPI, cards and wallets, step by step.' })}
+                onClick={checkout}
                 className="mt-3 h-13 w-full rounded-full text-[0.95rem] shadow-[0_10px_30px_-12px_var(--raspberry)]"
               >
                 Checkout · <span className="tabular">{formatPrice(total)}</span>
               </Button>
-              <p className="text-center text-[11px] text-muted-foreground">Taxes included · Secure checkout</p>
+              <p className="text-center text-[11px] text-muted-foreground">Taxes included</p>
             </footer>
           </>
         )}
