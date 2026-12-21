@@ -11,6 +11,7 @@ Free tools only, no subscriptions.
 - Fonts: `font-display` (Fraunces) for headings, `font-script` (Pinyon Script) for small accents only, `font-sans` (Manrope) for body/UI. Use `.tabular` for prices and numbers.
 - Brand copy lives in `src/lib/brand.ts`. Prices are INR via `formatPrice()` in `src/lib/format.ts`.
 - Routes: `/` storefront (one scrolling page; cart and checkout open as sheets), `/admin` owner dashboard.
+- Products on screen come from `useShopProducts()` / `useAllProducts()` in `src/store/catalogue.ts` (base data + owner edits), never straight from `src/data/products.ts`. Orders come from `useAllOrders()` (real + sample).
 - Checkout is **fake** (UPI / card / wallet UI, no real payment). Data is mocked and kept in browser storage.
 - Animations: at most one WebGL background per screen, pause it off-screen, respect `prefers-reduced-motion`.
 - React Bits components live in `src/components/reactbits/` (move them there after `npx shadcn add @react-bits/<Name>-TS-TW`).

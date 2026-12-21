@@ -2,11 +2,13 @@ import { ArrowUpRightIcon } from 'lucide-react'
 import AnimatedContent from '@/components/reactbits/AnimatedContent'
 import BakeImage from '@/components/BakeImage'
 import SectionHeading from '@/components/sections/SectionHeading'
-import { categories, products, type CategoryId } from '@/data/products'
+import { categories, type CategoryId } from '@/data/products'
 import { scrollToId } from '@/hooks/useLenis'
+import { useShopProducts } from '@/store/catalogue'
 import { useShopFilter } from '@/store/shopFilter'
 
 export default function Categories() {
+  const products = useShopProducts()
   const setCategory = useShopFilter((s) => s.setCategory)
 
   const pick = (id: CategoryId) => {

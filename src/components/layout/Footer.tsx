@@ -51,7 +51,7 @@ export default function Footer() {
 
         <div className="mt-6 flex flex-col gap-3 border-t border-cream/10 pt-6 text-xs text-cream/50 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {brand.name}. Baked with love in Bengaluru.</p>
-          <Link to="/admin" className="hover:text-cream">Owner login</Link>
+          <Link to="/admin" className="hover:text-cream">Owner dashboard</Link>
         </div>
       </div>
     </footer>

@@ -1,13 +1,15 @@
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import SectionHeading from '@/components/sections/SectionHeading'
 import ProductCard from '@/components/shop/ProductCard'
-import { categories, products } from '@/data/products'
+import { categories } from '@/data/products'
 import { cn } from '@/lib/utils'
+import { useShopProducts } from '@/store/catalogue'
 import { useShopFilter } from '@/store/shopFilter'
 
 const filters = [{ id: 'all' as const, name: 'All' }, ...categories]
 
 export default function Shop() {
+  const products = useShopProducts()
   const { category, setCategory } = useShopFilter()
   const list = category === 'all' ? products : products.filter((p) => p.category === category)
 

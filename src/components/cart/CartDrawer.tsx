@@ -106,7 +106,7 @@ export default function CartDrawer() {
                               <MinusIcon className="size-3.5" />
                             </button>
                             <span className="tabular w-5 text-center text-sm font-semibold">{l.qty}</span>
-                            <button type="button" onClick={() => setQty(l.key, l.qty + 1)} className="grid size-9 place-items-center" aria-label="Increase quantity">
+                            <button type="button" onClick={() => setQty(l.key, l.qty + 1)} disabled={l.atMax} className="grid size-9 place-items-center disabled:opacity-30" aria-label="Increase quantity">
                               <PlusIcon className="size-3.5" />
                             </button>
                           </div>

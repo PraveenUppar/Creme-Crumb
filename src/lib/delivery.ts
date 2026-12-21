@@ -3,7 +3,7 @@ import { brand } from './brand'
 export type Slot = { id: string; label: string; startHour: number }
 export type DeliveryDay = { key: string; weekday: string; day: string; month: string; closed: boolean; slots: Slot[] }
 
-const SLOTS: Slot[] = [
+export const SLOTS: Slot[] = [
   { id: '9-12', label: '9am – 12pm', startHour: 9 },
   { id: '12-15', label: '12 – 3pm', startHour: 12 },
   { id: '15-18', label: '3 – 6pm', startHour: 15 },
@@ -16,7 +16,7 @@ const DAYS_SHOWN = 7
 
 const pad = (n: number) => String(n).padStart(2, '0')
 /** Local calendar date, not UTC: early mornings in India would otherwise shift a day. */
-const dateKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+export const dateKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 const part = (d: Date, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(brand.locale, o).format(d)
 
 /** Upcoming days with the slots still open. Closed Mondays; custom cakes need two days. */

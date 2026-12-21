@@ -28,10 +28,10 @@ export default function BakeImage({ src, alt, tint = 'from-rose-soft to-cream-de
           <span className="relative font-script text-5xl text-cocoa/25 select-none">C&amp;C</span>
         </div>
       )}
-      {status !== 'error' && (
+      {src && status !== 'error' && (
         <img
           sizes={sizes}
-          srcSet={`${src.replace(/\.webp$/, '-640.webp')} 640w, ${src} 1280w`}
+          srcSet={src.endsWith('.webp') ? `${src.replace(/\.webp$/, '-640.webp')} 640w, ${src} 1280w` : undefined}
           src={src}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}

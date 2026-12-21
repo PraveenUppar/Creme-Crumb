@@ -4,15 +4,18 @@ import { toast } from 'sonner'
 import BakeImage from '@/components/BakeImage'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
-import { products, tagLabels } from '@/data/products'
+import { tagLabels } from '@/data/products'
 import { formatPrice } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { EGGLESS_SURCHARGE, useCart } from '@/store/cart'
+import { EGGLESS_SURCHARGE, roomFor, useCart, useCartSummary } from '@/store/cart'
+import { LOW_STOCK, useShopProducts } from '@/store/catalogue'
 import { useShopFilter } from '@/store/shopFilter'
 
 /** Product details: bottom sheet on mobile, side panel on desktop. */
 export default function QuickView() {
   const { quickViewId, closeQuickView } = useShopFilter()
+  const products = useShopProducts()
+  const { lines } = useCartSummary()
   const product = products.find((p) => p.id === quickViewId)
   const add = useCart((s) => s.add)
   const openCart = useCart((s) => s.open)
@@ -35,18 +38,23 @@ export default function QuickView() {
       setEggless(false)
       setQty(1)
     }
-  }, [product])
+    // Only when a different product opens: live stock changes must not reset the choices.
+  }, [quickViewId])
 
   const variant = product?.variants.find((v) => v.id === variantId) ?? product?.variants[0]
   const canEggless = product?.tags.includes('eggless-option')
   const unit = (variant?.price ?? 0) + (eggless ? EGGLESS_SURCHARGE : 0)
 
+  const room = product ? roomFor(product.id, lines, products) : 0
+  const amount = Math.min(qty, Math.max(room, 1))
+
   const addToCart = () => {
     if (!product || !variant) return
-    add(product.id, variant.id, eggless, qty)
+    const added = add(product.id, variant.id, eggless, amount)
+    if (!added) return
     closeQuickView()
     toast.success(`${product.name} added`, {
-      description: `${qty} × ${variant.label}${eggless ? ' · eggless' : ''}`,
+      description: `${added} × ${variant.label}${eggless ? ' · eggless' : ''}`,
       action: { label: 'View cart', onClick: openCart },
     })
   }
@@ -70,16 +78,17 @@ export default function QuickView() {
               <div className="space-y-5 p-6">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1 text-muted-foreground">
+                    {product.reviews > 0 && <span className="inline-flex items-center gap-1 text-muted-foreground">
                       <StarIcon className="size-3.5 fill-gold text-gold" />
                       <span className="tabular font-semibold text-cocoa">{product.rating.toFixed(1)}</span>({product.reviews} reviews)
-                    </span>
+                    </span>}
                     {product.tags.map((t) => (
                       <span key={t} className="rounded-full bg-rose-soft px-2 py-0.5 font-semibold text-cocoa">{tagLabels[t]}</span>
                     ))}
                   </div>
                   <SheetTitle className="mt-2 font-display text-3xl leading-tight font-medium">{product.name}</SheetTitle>
                   <SheetDescription className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">{product.description}</SheetDescription>
+                  {product.stock > 0 && product.stock <= LOW_STOCK && <p className="tabular mt-2 text-sm font-semibold text-primary">Only {product.stock} left</p>}
                 </div>
 
                 <fieldset>
@@ -117,16 +126,16 @@ export default function QuickView() {
 
             <div className="flex items-center gap-3 border-t border-border bg-cream p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <div className="flex items-center rounded-full ring-1 ring-border">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid size-11 place-items-center" aria-label="Decrease quantity">
+                <button type="button" onClick={() => setQty((q) => Math.max(1, Math.min(q, amount) - 1))} className="grid size-11 place-items-center" aria-label="Decrease quantity">
                   <MinusIcon className="size-4" />
                 </button>
-                <span className="tabular w-6 text-center font-semibold">{qty}</span>
-                <button type="button" onClick={() => setQty((q) => Math.min(20, q + 1))} className="grid size-11 place-items-center" aria-label="Increase quantity">
+                <span className="tabular w-6 text-center font-semibold">{amount}</span>
+                <button type="button" onClick={() => setQty((q) => Math.min(20, room, q + 1))} className="grid size-11 place-items-center" aria-label="Increase quantity">
                   <PlusIcon className="size-4" />
                 </button>
               </div>
-              <Button onClick={addToCart} className="h-12 flex-1 rounded-full text-[0.95rem]">
-                Add · <span className="tabular">{formatPrice(unit * qty)}</span>
+              <Button onClick={addToCart} disabled={room <= 0} className="h-12 flex-1 rounded-full text-[0.95rem]">
+                {product.stock === 0 ? 'Sold out today' : room <= 0 ? 'All in your box' : <>Add · <span className="tabular">{formatPrice(unit * amount)}</span></>}
               </Button>
             </div>
           </>

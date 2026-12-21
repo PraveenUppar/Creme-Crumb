@@ -28,6 +28,8 @@ export type Product = {
   reviews: number
   stock: number
   tint: string
+  /** Hidden from the shop by the owner. */
+  hidden?: boolean
 }
 
 export const categories: Category[] = [
