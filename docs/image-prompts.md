@@ -133,7 +133,7 @@ These are lifestyle shots. Hands are allowed here: **remove "no hands, no people
 
 ---
 
-## 8. Videos (Veo, `public/videos/`): optional, keep each **5–8 s, muted, loopable**
+## 8. Videos (Veo, save in `assets-original/videos/`, then `npm run videos`): optional, keep each **5–8 s, muted, loopable**
 
 Paste the master block's lighting/colour lines, then:
 

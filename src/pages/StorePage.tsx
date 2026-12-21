@@ -3,6 +3,7 @@ import CheckoutSheet from '@/components/checkout/CheckoutSheet'
 import Footer from '@/components/layout/Footer'
 import Navbar from '@/components/layout/Navbar'
 import Categories from '@/components/sections/Categories'
+import Gallery from '@/components/sections/Gallery'
 import Hero from '@/components/sections/Hero'
 import Marquee from '@/components/sections/Marquee'
 import Reviews from '@/components/sections/Reviews'
@@ -24,6 +25,7 @@ export default function StorePage() {
         <Categories />
         <Shop />
         <Story />
+        <Gallery />
         <Reviews />
       </main>
       <Footer />

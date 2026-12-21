@@ -16,3 +16,4 @@ Free tools only, no subscriptions.
 - Animations: at most one WebGL background per screen, pause it off-screen, respect `prefers-reduced-motion`.
 - React Bits components live in `src/components/reactbits/` (move them there after `npx shadcn add @react-bits/<Name>-TS-TW`).
 - Photos: put full-size originals in `assets-original/images/...` (not in git) using the filenames in `docs/image-prompts.md`, then run `npm run images`. It writes `.webp` files to `public/images/`. Never put originals in `public/`. Show them with `<BakeImage>` and set `sizes`.
+- Videos: originals go in `assets-original/videos/`; add the clip to `scripts/optimise-videos.mjs`, run `npm run videos`, and show it with `<LoopVideo name="…">`.

@@ -162,6 +162,12 @@
 }
 
 @layer utilities {
+  /* SplitText clips its box: leave room for the tails of g, y and p. */
+  .split-parent {
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+  }
+
   /* Prices, stock counts, admin tables: aligned digits */
   .tabular {
     font-variant-numeric: tabular-nums;

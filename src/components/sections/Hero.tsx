@@ -6,7 +6,7 @@ import CountUp from '@/components/reactbits/CountUp'
 import Magnet from '@/components/reactbits/Magnet'
 import ShinyText from '@/components/reactbits/ShinyText'
 import SplitText from '@/components/reactbits/SplitText'
-import BakeImage from '@/components/BakeImage'
+import LoopVideo from '@/components/LoopVideo'
 import { Button } from '@/components/ui/button'
 import { scrollToId } from '@/hooks/useLenis'
 import { useInViewport } from '@/hooks/useInView'
@@ -111,12 +111,11 @@ export default function Hero() {
           transition={{ duration: 1.1, delay: 0.2, ease }}
           className="relative mx-auto w-full max-w-sm md:max-w-md"
         >
-          <BakeImage
-            src="/images/hero/hero-mobile.webp"
+          <LoopVideo
+            name="hero-loop"
             alt="Two-tier rose buttercream cake with fresh raspberries and gold leaf"
             tint="from-rose to-rose-soft"
             priority
-            sizes="(min-width: 768px) 448px, 384px"
             className="aspect-[4/5] rounded-[2.5rem] shadow-[0_40px_80px_-40px_rgba(59,42,36,0.45)] ring-1 ring-white/60"
           />
           <div className="absolute -bottom-8 -left-4 rounded-full bg-cream p-1.5 shadow-lg sm:-left-8">
@@ -133,7 +132,7 @@ export default function Hero() {
               <span className="font-script text-3xl text-primary">C&amp;C</span>
             </CircularText>
           </div>
-          <div className="absolute top-6 -right-3 rounded-2xl bg-card/90 px-4 py-3 shadow-lg backdrop-blur sm:-right-6">
+          <div className="absolute -top-7 -right-2 rounded-2xl bg-card/90 px-4 py-3 shadow-lg backdrop-blur sm:-right-6">
             <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">Same-day</p>
             <p className="font-display text-lg leading-tight">Delivery in 3 hrs</p>
           </div>
