@@ -1,33 +1,70 @@
-# React + TypeScript + Vite
+# Crème & Crumb
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A bakery shop and owner dashboard, designed for phones first. Customers can browse, order and check out. The owner can follow sales, move orders along and manage stock, and changes show up in the shop straight away.
 
-Currently, two official plugins are available:
+Crème & Crumb is a fictional brand, built as a portfolio piece.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![The shop's opening screen, with a rose buttercream cake and the headline "Baked slowly. Loved instantly."](docs/screenshots/shop.jpg)
 
-## React Compiler
+## The shop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- One scrolling page: collections, menu, story, gallery and reviews
+- Product details with sizes, an eggless option and live stock
+- A cart that is still there after a refresh, with a free-delivery progress bar
+- Checkout in three steps: address, delivery slot, then UPI, card or wallet
+- Delivery slots that respect closing days, same-day cut-offs and extra time for custom cakes
 
-## Expanding the Oxlint configuration
+## The owner dashboard
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Open `/admin` to see it.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+![The dashboard overview, with revenue, a daily sales chart, best sellers and low stock](docs/screenshots/dashboard.jpg)
+
+- **Overview:** revenue, daily sales, best sellers and products running low
+- **Orders:** search and filter, then take each one from baking to delivered
+- **Payments:** money received, refunds and how people pay
+- **Inventory:** stock, prices, sizes and photos, plus adding or hiding products
+
+**Try this:** open the shop and `/admin` in two tabs of the same browser, then place an order. It appears in the dashboard, and the stock goes down.
+
+## What is simulated
+
+- No real payments are taken. Use the **Fill demo** button at checkout, not real card details.
+- There is no server. Orders and changes are saved in your own browser.
+- Past orders in the dashboard are sample data. **Reset demo** restores the starting state.
+- The dashboard has no login, so a real shop would need one, along with a server and a payment provider.
+- Photos and videos were made with AI.
+
+## Run it locally
+
+You need Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-# Creme-Crumb
+Then open http://localhost:5173.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the site for development |
+| `npm run build` | Checks types and builds the site into `dist` |
+| `npm run lint` | Checks the code for common mistakes |
+| `npm run images` | Makes web versions of the photos in `assets-original/images` |
+| `npm run videos` | Makes looping web versions of the clips in `assets-original/videos` (needs ffmpeg) |
+
+The original photos and videos are too large for this repository. The web versions the site uses are included.
+
+## Built with
+
+React, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Bits, Motion, GSAP, Lenis and Zustand.
+
+| Where | What is there |
+|---|---|
+| `src/index.css` | Brand colours and fonts, all in one place |
+| `src/lib/brand.ts` | Shop name, tagline and contact details |
+| `src/data` | Products, reviews, gallery and sample orders |
+| `src/components/sections` | The sections of the shop page |
+| `src/components/admin` | The dashboard screens |
+| `src/store` | Cart, orders and stock |
